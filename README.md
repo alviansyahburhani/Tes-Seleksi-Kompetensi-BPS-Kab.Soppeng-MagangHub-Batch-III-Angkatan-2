@@ -255,18 +255,6 @@ Bot hanyalah alat bantu. Selalu verifikasi dengan panduan teknis dan fitur *Sear
 
 ---
 
-## 🤝 Kontribusi
-
-Saran dan perbaikan sangat diterima.
-
-1. 🍴 Fork repositori ini
-2. 🌿 Buat branch fitur: `git checkout -b fitur/nama-fitur`
-3. 💾 Commit perubahan: `git commit -m "feat: deskripsi singkat"`
-4. 📤 Push ke branch: `git push origin fitur/nama-fitur`
-5. 🔃 Buka **Pull Request**
-
----
-
 ## 📜 Lisensi & Hak Cipta
 
 Dikembangkan sebagai alat bantu pelaksanaan **Matching Manual SBR — Sensus Ekonomi 2026**.
