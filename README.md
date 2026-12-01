@@ -1,25 +1,26 @@
 <div align="center">
 
-# 🤖 Bot MatchaPro BPS
+#  Sistem Ujian Seleksi Kompetensi (CAT)
 
-### Ekstensi Chrome Asisten Matching Manual SBR
+### Badan Pusat Statistik (BPS) Kabupaten Soppeng
 
-**Alat bantu berbasis browser extension yang cepat, konsisten, dan sesuai panduan teknis**
-untuk operator matching pada aplikasi **MatchaPro** — **Sensus Ekonomi 2026**, Badan Pusat Statistik (BPS)
+**Computer Assisted Test berbasis web yang aman, terpantau real-time, dan tahan beban**
+untuk Tes Seleksi Kompetensi peserta **MagangHub Batch III Angkatan 2**
 
 <br/>
 
-![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![HTML5](https://img.shields.io/badge/HTML5-Popup_UI-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![Chrome Extension](https://img.shields.io/badge/Chrome_Extension-Manifest_V3-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)
-![Platform](https://img.shields.io/badge/Platform-MatchaPro_BPS-34A853?style=for-the-badge)
-![Status](https://img.shields.io/badge/Status-Aktif-success?style=for-the-badge)
+![Next.js](https://img.shields.io/badge/Next.js-App_Router-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![React](https://img.shields.io/badge/React-UI-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-Styling-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![Google Sheets](https://img.shields.io/badge/Google_Sheets-Database-34A853?style=for-the-badge&logo=googlesheets&logoColor=white)
+![Node](https://img.shields.io/badge/Node.js-%E2%89%A5_18.17-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
 
 [✨ Fitur](#-fitur-utama) •
-[🏗️ Arsitektur](#️-arsitektur-ekstensi) •
-[📋 Panduan Matching](#-panduan-keputusan-matching) •
+[🏗️ Arsitektur](#️-arsitektur-sistem) •
+[🛡️ Anti-Cheat](#️-sistem-keamanan--integritas-anti-cheat) •
 [🚀 Instalasi](#-panduan-instalasi-cepat) •
-[🕹️ Penggunaan](#️-cara-penggunaan) •
+[📡 API](#-referensi-api) •
 [❓ FAQ](#-faq--pemecahan-masalah)
 
 </div>
@@ -28,129 +29,159 @@ untuk operator matching pada aplikasi **MatchaPro** — **Sensus Ekonomi 2026**,
 
 ## 📖 Tentang Proyek
 
-**Bot MatchaPro BPS** adalah ekstensi Google Chrome yang membantu operator pada kegiatan **Matching Manual SBR (Statistical Business Register)**. Pada kegiatan ini, operator harus mencocokkan satu data usaha (nama + alamat) dengan **10 kandidat** usaha, lalu menentukan apakah pasangan tersebut **Match**, **Unmatch**, **Ignore**, atau **Skip**.
-
-Pekerjaan tersebut repetitif dan menuntut ketelitian tinggi. Bot ini dibuat untuk mempermudahnya dengan mengacu pada **panduan teknis Matching Manual SBR** (briefing 19 Oktober 2026), dengan tiga prinsip utama:
+Aplikasi ini adalah **platform ujian daring (CAT)** yang dibangun khusus untuk menyelenggarakan Tes Seleksi Kompetensi di lingkungan **BPS Kabupaten Soppeng**. Dirancang dengan tiga prinsip utama:
 
 | Prinsip | Penjelasan |
 |---|---|
-| 🎯 **Sesuai Panduan** | Penilaian pasangan usaha mengikuti kaidah resmi pada panduan teknis matching manual. |
-| ⚡ **Cepat & Efisien** | Mengurangi pekerjaan manual berulang sehingga operator dapat fokus pada kasus yang butuh kejelian. |
-| 🧑‍💻 **Operator Tetap Pengendali** | Bot adalah alat bantu; keputusan akhir dan verifikasi tetap di tangan operator. |
+| 🔒 **Terstruktur & Aman** | Validasi sesi, pencegahan login ganda, kunci jawaban tidak pernah dikirim ke peserta, dan skor dihitung di sisi server. |
+| 👁️ **Terpantau Real-Time** | Pengawas dapat melihat status, progres, dan pelanggaran setiap peserta secara langsung, lengkap dengan alarm suara. |
+| ⚡ **Stabil Saat Serentak** | *Server-side in-memory caching* menjaga kuota Google Sheets API tetap aman ketika puluhan peserta mengakses bersamaan. |
 
-> 💡 **Mengapa berbentuk browser extension?**
-> Tidak perlu mengubah atau mengakses sistem MatchaPro. Ekstensi berjalan langsung di halaman yang sudah dibuka operator, ringan, dan mudah dipasang tanpa server tambahan.
+> 💡 **Mengapa Google Sheets sebagai database?**
+> Mudah dikelola panitia non-teknis (soal, peserta, dan hasil bisa dilihat langsung di spreadsheet), tanpa biaya infrastruktur database, dan cepat disiapkan menjelang hari pelaksanaan.
 
 ---
 
 ## ✨ Fitur Utama
 
-### 🧩 1. Modul Bot di Halaman Matching
+### 👨‍🎓 1. Modul Peserta Ujian
 
-| Komponen | Berkas | Fungsi |
+| Halaman | Rute | Fungsi |
 |---|---|---|
-| 🧠 **Content Script** | `content.js` | Berjalan di halaman MatchaPro; membaca data usaha dan 10 kandidat, lalu membantu penilaian sesuai kaidah panduan. |
-| 🎛️ **Popup Kontrol** | `popup.html` + `popup.js` | Panel untuk mengaktifkan/menonaktifkan bot dan mengatur opsi. |
-| ⚙️ **Konfigurasi** | `manifest.json` | Deklarasi izin, domain target, dan komponen ekstensi (Manifest V3). |
+| 🔑 **Login** | `/login` | Memverifikasi identitas peserta dan mencegah akses ganda pada sesi yang sedang berlangsung. |
+| 🛋️ **Lobby** | `/lobby` | Menampilkan data peserta, petunjuk teknis, dan **Pakta Integritas** sebelum ujian dimulai. |
+| 📝 **Ujian** | `/ujian` | Lembar kerja CAT utama dengan seluruh fitur interaktif di bawah. |
+| 📢 **Pengumuman** | `/pengumuman` | Portal hasil akhir seleksi kompetensi. |
 
-<!-- TODO: sesuaikan daftar fitur di bawah dengan kemampuan bot yang sebenarnya -->
+**Fitur pada antarmuka ujian (`/ujian`):**
 
-- 🔍 **Analisis kandidat** — membandingkan nama usaha, nama pengusaha, alamat, dan kode wilayah.
-- ✅ **Dukungan 4 aksi** — Match, Unmatch, Ignore, dan Skip.
-- 🗺️ **Selaras dengan fitur "Search on Google"** untuk memastikan lokasi dua usaha sama atau berbeda.
-- 🔌 **Aktif/nonaktif kapan saja** melalui popup tanpa perlu memuat ulang ekstensi.
+- 🧭 **Navigasi nomor soal interaktif** dengan tiga status warna:
+  - 🟢 Sudah dijawab
+  - 🟡 Ragu-ragu
+  - ⚪ Belum dijawab
+- ⏱️ **Countdown timer tersinkronisasi server** — waktu mulai dicatat di server sehingga refresh atau pindah perangkat tidak mereset waktu.
+- 🧮 **Perenderan rumus & notasi matematika** melalui komponen `MathText`.
+- 🖼️ **Soal berbasis gambar** — mendukung tabel statistik, nota, hingga draf surat.
+- 🤖 **Auto-submit** — jawaban otomatis dikumpulkan saat waktu habis.
+- ⚠️ **Modal peringatan** untuk soal yang belum dijawab sebelum konfirmasi akhir.
 
-### 📋 2. Panduan Keputusan Terintegrasi
+### 🛡️ 2. Sistem Keamanan & Integritas (Anti-Cheat)
 
-Bot mengacu pada **5 pola kasus** dari panduan teknis (lihat [Panduan Keputusan Matching](#-panduan-keputusan-matching)), mulai dari nama usaha yang terlalu umum hingga usaha dengan nama pengusaha yang sama namun jenis usaha berbeda.
+- 🕵️ **Deteksi perpindahan fokus & tab** — mendeteksi peserta yang keluar halaman, berpindah tab, atau membuka aplikasi lain.
+- 🚨 **Pencatatan pelanggaran otomatis** — setiap pelanggaran memunculkan modal peringatan di layar peserta dan langsung tersimpan ke database lengkap dengan *timestamp*.
+
+### 📡 3. Modul Pengawasan Real-Time (`/monitoring`)
+
+- 📊 **Dashboard proctoring** — daftar seluruh peserta, status pengerjaan, progres soal, dan jumlah pelanggaran secara langsung.
+- 🔔 **Alarm & notifikasi pelanggaran** — alarm suara otomatis (`alarm.wav`) dan alert visual di layar pengawas begitu ada pelanggaran.
 
 ---
 
-## 🏗️ Arsitektur Ekstensi
+## 🏗️ Arsitektur Sistem
 
 ```mermaid
 flowchart LR
-    subgraph Browser["🖥️ Google Chrome"]
-        POP["🎛️ Popup<br/>popup.html · popup.js"]
-        CS["🧠 Content Script<br/>content.js"]
-        MF["⚙️ manifest.json"]
+    subgraph Client["🖥️ Browser"]
+        P["👨‍🎓 Peserta<br/>/login → /lobby → /ujian"]
+        M["👮 Pengawas<br/>/monitoring"]
     end
 
-    subgraph MP["🌐 MatchaPro BPS"]
-        PAGE["📄 Halaman Matching<br/>Data usaha + 10 kandidat"]
+    subgraph Server["⚙️ Next.js App Router"]
+        API["API Routes<br/>start · soal · log · submit · monitoring"]
+        SEC["🔐 security.ts"]
+        CACHE["⚡ sheetsCache.ts<br/>In-Memory Cache"]
+        VAS["🔔 violationAlertStore.ts"]
     end
 
-    OP["👨‍💻 Operator"]
+    GS[("📗 Google Sheets<br/>Database")]
 
-    OP --> POP
-    POP -- "aktif / nonaktif" --> CS
-    MF -. "mendaftarkan" .-> CS
-    CS <--> PAGE
-    OP -- "keputusan akhir" --> PAGE
+    P --> API
+    M --> API
+    API --> SEC
+    API --> CACHE
+    API --> VAS
+    CACHE <--> GS
 ```
 
-### 🔄 Alur Kerja Operator
+### 🔄 Alur Peserta
 
 ```mermaid
 sequenceDiagram
     autonumber
-    actor Op as Operator
-    participant Ext as Bot (Extension)
-    participant MP as MatchaPro
+    actor Peserta
+    participant App as Next.js
+    participant Sheet as Google Sheets
 
-    Op->>MP: Login & pilih kegiatan → "Mulai Matching"
-    Op->>Ext: Aktifkan bot melalui popup
-    MP-->>Ext: Data usaha + 10 kandidat tampil di halaman
-    Ext->>Ext: Analisis nama, alamat, kode wilayah
-    Ext-->>Op: Bantuan penilaian sesuai panduan
-    Op->>MP: (Opsional) Search on Google untuk cek lokasi
-    Op->>MP: Pilih Match / Unmatch / Ignore / Skip
-    MP-->>Op: Rekap di "Riwayat Hasil Matching Saya"
+    Peserta->>App: Login (/api/start)
+    App->>Sheet: Validasi kredensial & catat waktu mulai
+    App-->>Peserta: Sesi aktif
+    Peserta->>App: Ambil soal (/api/soal)
+    App-->>Peserta: Soal dari cache (tanpa kunci jawaban)
+    loop Selama ujian
+        Peserta->>App: Pelanggaran terdeteksi (/api/log)
+        App->>Sheet: Simpan log + timestamp
+    end
+    Peserta->>App: Submit / waktu habis (/api/submit)
+    App->>Sheet: Hitung skor di server & simpan hasil
+    App-->>Peserta: Tampilan selesai
 ```
-
----
-
-## 📋 Panduan Keputusan Matching
-
-Ringkasan kaidah dari panduan teknis yang menjadi acuan bot:
-
-| No | Kasus | Rekomendasi |
-|:--:|---|:--:|
-| 1 | Nama usaha **terlalu umum**, tanpa nama pengusaha, alamat umum (mis. *Isi Ulang Air Minum*, *Ojek Online*). Nama dan alamat sama persis pun belum tentu usaha yang sama. | 🔴 **Unmatch** |
-| 2 | Nama usaha memuat **nama pengusaha yang sama persis**, dan alamat lengkap hingga RT/RW serta nomor rumah sama. | 🟢 **Match** |
-| 3 | Nama pengusaha sama persis & unik (atau ≥ 2 kata), kode wilayah sama hingga desa, **alamat sedikit berbeda** (mis. jalan kecil vs jalan raya di sekitar lokasi yang sama). | 🟢 **Match** *(cek lokasi Google dahulu)* |
-| 4 | Nama pengusaha sama persis & unik, kode wilayah sama hingga desa, **tetapi jenis usaha berbeda**. | 🔴 **Unmatch** |
-| 5 | Nama usaha dibandingkan **gudang / koperasi / kantin** (jenis usaha berbeda). | 🔴 **Unmatch** |
-
-> 🧭 **Prinsip umum:** pencocokan mesin hanya melihat kemiripan teks. Usaha yang sebenarnya sama namun penulisannya berbeda tetap harus **ditinjau manual dengan teliti**.
 
 ---
 
 ## 🧰 Teknologi yang Digunakan
 
-| Kategori | Teknologi | Kegunaan |
-|---|---|---|
-| 💻 Bahasa | **JavaScript (ES6+)** ≈ 91% | Logika bot dan interaksi dengan halaman MatchaPro |
-| 🎨 Antarmuka | **HTML5** ≈ 9% | Tampilan popup ekstensi |
-| 🧱 Platform | **Chrome Extension – Manifest V3** | Kerangka, izin akses, dan konfigurasi ekstensi |
-| 🔌 Chrome APIs | `runtime`, `tabs`, `storage` *(sesuaikan)* | Komunikasi popup ↔ content script dan penyimpanan pengaturan |
-| 🌐 Browser | Google Chrome / Chromium (Edge, Brave) | Lingkungan menjalankan ekstensi |
-| 🗂️ Version Control | **Git & GitHub** | Pengelolaan kode sumber |
-
-> 🪶 Tanpa *framework* dan *build tool* — ditulis dengan **vanilla JavaScript** sehingga ringan dan langsung bisa dimuat lewat *Load unpacked*.
+| Kategori | Teknologi |
+|---|---|
+| 🧱 Framework | **Next.js** (App Router) |
+| 💻 Bahasa | **TypeScript** |
+| 🎨 UI & Styling | **React**, **Tailwind CSS** |
+| 🗄️ Database | **Google Sheets API** (`googleapis`) + In-Memory Server Cache |
+| 🔧 Utilitas | `MathText` (render rumus kustom), **Web Audio API** (alarm pengawas) |
 
 ---
 
 ## 📂 Struktur Direktori
 
 ```text
-Bot-MatchaPro-Bps/
-├── manifest.json                              # Konfigurasi ekstensi (Manifest V3)
-├── content.js                                 # Bot utama yang berjalan di halaman MatchaPro
-├── popup.html                                 # Tampilan popup kontrol
-├── popup.js                                   # Logika popup (aktif/nonaktif, pengaturan)
-├── 20261019 Teknis Matching Manual SBR.pdf    # Panduan teknis matching (referensi)
-└── README.md                                  # Dokumentasi proyek
+├── public/                              # Aset statis (logo BPS, audio alarm, gambar instrumen soal)
+├── src/
+│   ├── app/                             # Routing halaman & API (App Router)
+│   │   ├── api/
+│   │   │   ├── log/route.ts             # Pencatatan log pelanggaran peserta
+│   │   │   ├── monitoring/route.ts      # Data pantauan untuk pengawas
+│   │   │   ├── soal/route.ts            # Distribusi soal ujian
+│   │   │   ├── start/route.ts           # Inisialisasi waktu mulai ujian
+│   │   │   └── submit/route.ts          # Pengumpulan jawaban & kalkulasi skor
+│   │   ├── lobby/page.tsx               # Ruang tunggu peserta
+│   │   ├── login/page.tsx               # Login peserta
+│   │   ├── monitoring/page.tsx          # Dashboard pengawas
+│   │   ├── pengumuman/page.tsx          # Pengumuman hasil seleksi
+│   │   ├── ujian/page.tsx               # Lembar kerja ujian utama
+│   │   └── page.tsx                     # Landing / redirect
+│   ├── components/exam/                 # Komponen UI khusus ujian
+│   │   ├── ConfirmSubmitModal.tsx       # Konfirmasi penyelesaian ujian
+│   │   ├── ExamHeader.tsx               # Info peserta & countdown timer
+│   │   ├── FinishedView.tsx             # Tampilan setelah ujian selesai
+│   │   ├── LoginView.tsx                # Formulir login
+│   │   ├── MathText.tsx                 # Perender rumus matematika
+│   │   ├── ParticipantLobbyView.tsx     # Ruang tunggu & tata tertib
+│   │   ├── QuestionCard.tsx             # Kartu soal & opsi pilihan ganda
+│   │   ├── QuestionNavigationMap.tsx    # Panel navigasi nomor soal
+│   │   ├── UnansweredModal.tsx          # Peringatan soal belum dijawab
+│   │   └── ViolationModal.tsx           # Peringatan pelanggaran ujian
+│   ├── constants/exam.ts                # Konfigurasi ujian (durasi, batas pelanggaran, dll.)
+│   ├── lib/                             # Logika inti sisi server
+│   │   ├── googleSheets.ts              # Koneksi & operasi baca/tulis Google Sheets
+│   │   ├── security.ts                  # Validasi keamanan & otorisasi request
+│   │   ├── sheetsCache.ts               # Cache memori untuk efisiensi kuota API
+│   │   └── violationAlertStore.ts       # Antrean peringatan pelanggaran real-time
+│   ├── types/exam.ts                    # Definisi tipe TypeScript
+│   └── utils/
+│       ├── examHelper.ts                # Format waktu, olah soal, evaluasi
+│       └── mediaHelper.ts               # Pengendali audio alarm dashboard monitoring
+├── next.config.ts                       # Konfigurasi Next.js
+├── package.json                         # Dependensi & skrip NPM
+└── tsconfig.json                        # Konfigurasi TypeScript
 ```
 
 ---
@@ -159,113 +190,175 @@ Bot-MatchaPro-Bps/
 
 ### ✅ Prasyarat
 
-- [ ] Browser **Google Chrome** (atau Chromium: Edge, Brave)
-- [ ] Akun **operator matching** MatchaPro yang sudah terdaftar
-- [ ] *(Opsional)* **Git** untuk mengkloning repositori
+- [ ] **Node.js** versi `18.17` atau lebih baru
+- [ ] **npm**, **yarn**, atau **pnpm**
+- [ ] **Google Cloud Service Account** dengan akses **Editor** ke Google Sheets yang dipakai sebagai database
 
-### 1️⃣ Unduh Repositori
+### 1️⃣ Kloning Repositori
 
 ```bash
-git clone https://github.com/alviansyahburhani/Bot-MatchaPro-Bps.git
+git clone https://github.com/alviansyahburhani/tes-seleksi-kompetensi-bps-kab.soppeng-maganghub-batch-iii-angkatan-2.git
+cd tes-seleksi-kompetensi-bps-kab.soppeng-maganghub-batch-iii-angkatan-2
 ```
 
-Atau klik **Code → Download ZIP**, lalu ekstrak.
+### 2️⃣ Instal Dependensi
 
-### 2️⃣ Muat Ekstensi ke Chrome
+```bash
+npm install
+```
 
-1. Buka `chrome://extensions/`.
-2. Aktifkan **Developer mode** (pojok kanan atas).
-3. Klik **Load unpacked**, lalu pilih folder `Bot-MatchaPro-Bps`.
-4. *(Opsional)* **Pin** ekstensi pada toolbar agar mudah diakses.
+### 3️⃣ Siapkan Google Sheets & Service Account
 
-### 3️⃣ Verifikasi
+1. Buka [Google Cloud Console](https://console.cloud.google.com/) dan buat atau pilih sebuah project.
+2. Aktifkan **Google Sheets API**.
+3. Buat **Service Account**, lalu unduh kuncinya dalam format **JSON**.
+4. Buka Google Spreadsheet Anda, klik **Bagikan**, dan tambahkan email service account sebagai **Editor**.
+5. Salin **ID Spreadsheet** dari URL:
+   `https://docs.google.com/spreadsheets/d/`**`ID_SPREADSHEET_ANDA`**`/edit`
 
-Ikon ekstensi muncul di toolbar dan tidak ada pesan error pada kartu ekstensi di `chrome://extensions/`.
+> 📌 Struktur sheet/tab yang dibutuhkan mengikuti konfigurasi pada `src/lib/googleSheets.ts`. Sesuaikan nama tab dan kolom di spreadsheet dengan file tersebut.
+
+### 4️⃣ Konfigurasi Environment Variables
+
+Buat file `.env.local` di root proyek:
+
+```env
+# 🔑 Kredensial Google Service Account
+GOOGLE_SHEETS_CLIENT_EMAIL="service-account-anda@project-id.iam.gserviceaccount.com"
+GOOGLE_SHEETS_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n"
+
+# 📗 ID Dokumen Google Spreadsheet
+GOOGLE_SPREADSHEET_ID="id_spreadsheet_anda"
+
+# 🛡️ Keamanan Aplikasi (sesuaikan dengan src/lib/security.ts)
+ADMIN_MONITORING_KEY="kunci_akses_monitoring"
+SESSION_SECRET="kunci_rahasia_sesi"
+```
+
+| Variabel | Fungsi |
+|---|---|
+| `GOOGLE_SHEETS_CLIENT_EMAIL` | Email service account Google Cloud |
+| `GOOGLE_SHEETS_PRIVATE_KEY` | Private key service account (pertahankan `\n` apa adanya) |
+| `GOOGLE_SPREADSHEET_ID` | ID spreadsheet yang menjadi database |
+| `ADMIN_MONITORING_KEY` | Kunci akses untuk membuka dashboard pengawas |
+| `SESSION_SECRET` | Rahasia penandatanganan/validasi sesi peserta |
+
+> ⚠️ **Jangan pernah meng-commit `.env.local` ke repositori publik.** Gunakan nilai acak yang panjang untuk `SESSION_SECRET` dan `ADMIN_MONITORING_KEY`.
+
+### 5️⃣ Jalankan Aplikasi
+
+**Mode pengembangan:**
+
+```bash
+npm run dev
+```
+
+Buka 👉 [http://localhost:3000](http://localhost:3000)
+
+**Mode produksi:**
+
+```bash
+npm run build
+npm run start
+```
 
 ---
 
-## 🕹️ Cara Penggunaan
+## 📡 Referensi API
 
-1. 🔑 Login ke [MatchaPro](https://matchapro.web.bps.go.id/login) dengan akun operator matching.
-2. 🔀 Buka menu **Matching**, pilih kegiatan, lalu klik **Mulai Matching**.
-3. 🎛️ Klik ikon ekstensi dan pastikan bot dalam keadaan **aktif**.
-4. 🔍 Tinjau bantuan penilaian pada halaman; gunakan **Search on Google** bila lokasi perlu dipastikan.
-5. ✅ Tentukan aksi akhir: **Match**, **Unmatch**, **Ignore**, atau **Skip**.
-6. 📊 Pantau progres pada rekap **Riwayat Hasil Matching Saya** (hasil per pasangan dapat dibatalkan lewat tombol **Batalkan**).
-
-<!-- TODO: tambahkan screenshot popup & halaman matching di folder /docs, lalu tautkan di sini -->
-
----
-
-## 🔐 Catatan Keamanan & Etika
-
-- ✅ Bot **tidak menyimpan** kredensial login pengguna.
-- ✅ Ekstensi hanya berjalan pada domain **MatchaPro BPS** *(pastikan `matches` pada `manifest.json` dibatasi)*.
-- ✅ Keputusan akhir **selalu ditinjau operator**; bot tidak menggantikan ketelitian manual.
-- ⚠️ Proyek ini adalah alat bantu mandiri dan **bukan produk resmi BPS**.
-- ⚠️ Jangan meng-commit kredensial, token, atau data usaha ke repositori publik.
+| Endpoint | Metode | Deskripsi |
+|---|:---:|---|
+| `/api/start` | `POST` | Memvalidasi kredensial peserta dan mencatat waktu mulai sesi ke Google Sheets. |
+| `/api/soal` | `GET` | Mengambil daftar soal melalui cache server, **tanpa kunci jawaban**. |
+| `/api/log` | `POST` | Mencatat pelanggaran peserta dan memicu notifikasi di halaman pengawas. |
+| `/api/submit` | `POST` | Menerima jawaban akhir, menghitung skor di server, dan menyimpan hasil. |
+| `/api/monitoring` | `GET` | Menyajikan progres peserta real-time dan daftar peringatan untuk pengawas. |
 
 ---
 
-## 🧪 Checklist Sebelum Mulai Matching
+## 🔐 Catatan Keamanan
 
-- [ ] Ekstensi sudah dimuat dan tidak menampilkan error
-- [ ] Sudah login dan kegiatan matching berstatus **Siap Matching**
-- [ ] Bot dalam kondisi **aktif** pada popup
-- [ ] Sudah membaca panduan teknis matching manual
-- [ ] Koneksi internet stabil (untuk fitur *Search on Google*)
+- ✅ Kunci jawaban **tidak pernah dikirim** ke browser peserta.
+- ✅ Skor dihitung **sepenuhnya di server** pada `/api/submit`.
+- ✅ Waktu ujian bersumber dari **waktu mulai di server**, bukan dari jam perangkat peserta.
+- ✅ Dashboard pengawas dilindungi **kunci akses admin**.
+- ✅ Kredensial disimpan di **environment variable**, bukan di kode sumber.
+
+---
+
+## 🧪 Checklist Hari-H Ujian
+
+- [ ] Spreadsheet sudah berisi data peserta dan bank soal terbaru
+- [ ] Service account sudah menjadi **Editor** pada spreadsheet
+- [ ] Konstanta di `src/constants/exam.ts` (durasi, batas pelanggaran) sudah sesuai
+- [ ] Uji coba login, mulai ujian, pelanggaran, dan submit dengan akun uji
+- [ ] Dashboard `/monitoring` terbuka di perangkat pengawas dan **volume alarm menyala**
+- [ ] Browser pengawas sudah mengizinkan pemutaran audio otomatis
+- [ ] Koneksi internet server dan lokasi ujian sudah dicek
+- [ ] Aplikasi berjalan dalam mode produksi (`npm run build && npm run start`)
 
 ---
 
 ## ❓ FAQ & Pemecahan Masalah
 
 <details>
-<summary><b>🔸 Ekstensi tidak muncul / gagal dimuat</b></summary>
+<summary><b>🔸 Error <code>invalid_grant</code> / gagal autentikasi Google</b></summary>
 
-Pastikan **Developer mode** aktif dan folder yang dipilih adalah folder yang berisi `manifest.json` langsung (bukan folder induknya).
+Pastikan `GOOGLE_SHEETS_PRIVATE_KEY` ditulis dalam satu baris dengan karakter `\n` utuh, diapit tanda kutip, dan email service account sudah ditambahkan sebagai Editor pada spreadsheet.
 </details>
 
 <details>
-<summary><b>🔸 Bot tidak bereaksi di halaman matching</b></summary>
+<summary><b>🔸 Muncul error kuota (429 / quota exceeded) dari Google Sheets</b></summary>
 
-Muat ulang (refresh) halaman MatchaPro setelah memasang atau mengaktifkan ekstensi, lalu pastikan bot berstatus aktif pada popup.
+Aplikasi memakai cache server untuk menekan jumlah permintaan. Pastikan aplikasi berjalan sebagai **satu instance** yang stabil, karena cache disimpan di memori proses dan tidak dibagi antarinstance.
 </details>
 
 <details>
-<summary><b>🔸 Bot berhenti bekerja setelah MatchaPro diperbarui</b></summary>
+<summary><b>🔸 Alarm di dashboard pengawas tidak berbunyi</b></summary>
 
-Perubahan tampilan atau struktur halaman dapat memengaruhi *selector* pada `content.js`. Silakan buka **Issue** agar penyesuaian dapat dilakukan.
+Browser umumnya memblokir audio otomatis sebelum ada interaksi pengguna. Klik sekali di halaman `/monitoring` setelah dibuka, lalu pastikan volume perangkat menyala.
 </details>
 
 <details>
-<summary><b>🔸 Hasil rekomendasi bot terlihat keliru</b></summary>
+<summary><b>🔸 Peserta tidak bisa login karena dianggap sedang aktif di perangkat lain</b></summary>
 
-Bot hanyalah alat bantu. Selalu verifikasi dengan panduan teknis dan fitur *Search on Google*; gunakan **Unmatch** atau **Skip** bila ragu.
+Ini adalah mekanisme pencegahan akses ganda. Pengawas dapat memeriksa status sesi peserta pada spreadsheet dan mereset sesi sesuai kebijakan panitia.
 </details>
 
 ---
 
 ## 🗺️ Rencana Pengembangan (Roadmap)
 
-- [ ] 🎨 Penandaan visual (highlight) kandidat paling relevan
-- [ ] ⌨️ Dukungan *keyboard shortcut* tambahan
-- [ ] 📈 Statistik ringkas progres harian pada popup
-- [ ] ⚙️ Halaman pengaturan aturan penilaian
-- [ ] 🧪 Pengujian otomatis untuk kaidah penilaian
+- [ ] 🔀 Pengacakan urutan soal dan opsi jawaban per peserta
+- [ ] 📸 Tangkapan layar / bukti visual saat pelanggaran terjadi
+- [ ] 📈 Dashboard analitik hasil (rata-rata, distribusi nilai, analisis butir soal)
+- [ ] 📥 Ekspor hasil ujian ke PDF/Excel
+- [ ] 🌙 Mode gelap pada antarmuka peserta
+- [ ] 🗃️ Opsi migrasi ke database relasional untuk skala lebih besar
 
 ---
 
-## 📜 Lisensi & Hak Cipta
+## 🤝 Kontribusi
 
-Dikembangkan sebagai alat bantu pelaksanaan **Matching Manual SBR — Sensus Ekonomi 2026**.
+Saran dan perbaikan sangat diterima.
 
-<!-- TODO: pilih lisensi (mis. MIT) dan tambahkan berkas LICENSE -->
+1. 🍴 Fork repositori ini
+2. 🌿 Buat branch fitur: `git checkout -b fitur/nama-fitur`
+3. 💾 Commit perubahan: `git commit -m "feat: deskripsi singkat"`
+4. 📤 Push ke branch: `git push origin fitur/nama-fitur`
+5. 🔃 Buka **Pull Request**
 
-<div align="center">
+---
 
-<br/>
+📜 Lisensi & Hak Cipta
 
-Dibuat dan dikembangkan oleh [**Alviansyah**](https://github.com/alviansyahburhani)
+Dikembangkan untuk keperluan pelaksanaan Tes Seleksi Kompetensi MagangHub Batch III Angkatan 2 — Badan Pusat Statistik (BPS) Kabupaten Soppeng.
+
+© Seluruh hak cipta dilindungi.
+
+<div align="center"> <br/>
+
+Dibuat dan dikembangkan oleh Alviansyah
 
 ⭐ Jika proyek ini bermanfaat, jangan lupa beri bintang pada repositori!
 
